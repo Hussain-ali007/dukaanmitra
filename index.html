@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DukaanMitra — Voice-powered shop assistant</title>
+<style>
+:root{
+--navy:#10233f;
+--blue:#155eef;
+--mint:#d9fbe8;
+--bg:#f4f7fb;
+--ink:#172033;
+--muted:#667085;
+--line:#e4eaf2}
+*{
+box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{
+background:linear-gradient(120deg,#10233f,#174ea6);
+color:white;
+padding:22px max(18px,calc((100% - 1080px)/2))}
+.brand{
+font-size:24px;
+font-weight:800;
+letter-spacing:-.5px}
+.tag{
+color:#d7e6ff;
+font-size:13px;
+margin-top:4px}
+.wrap{
+max-width:1080px;
+margin:22px auto;
+padding:0 16px}
+.top{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between}
+.pill{
+background:#e8f1ff;
+color:#174ea6;
+padding:8px 12px;
+border-radius:99px;
+font-size:12px;
+font-weight:700}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+margin:18px 0}
+.card{
+background:white;
+border:1px solid var(--line);
+border-radius:16px;
+padding:17px;
+box-shadow:0 4px 16px #19365b08}
+.metric small{
+color:var(--muted);
+font-weight:600}
+.metric strong{
+display:block;
+font-size:27px;
+margin-top:7px}
+h2{
+font-size:18px;
+margin:0 0 13px}
+.voicebox{
+background:white;
+border:1px solid var(--line);
+border-radius:18px;
+padding:20px}
+.row{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center}
+button,select,input{
+font:inherit}
+button{
+border:0;
+border-radius:11px;
+padding:12px 16px;
+font-weight:700;
+cursor:pointer}
+.primary{
+background:var(--blue);
+color:white}
+.secondary{
+background:#edf3ff;
+color:#174ea6}
+.plain{
+background:#f2f4f7;
+color:#344054}
+.danger{
+background:#fff0f0;
+color:#b42318}
+input,select{
+border:1px solid #d0d5dd;
+border-radius:10px;
+padding:12px;
+background:white;
+min-width:0}
+input{
+flex:1}
+#transcript{
+background:#f8fafc;
+border:1px dashed #cbd5e1;
+border-radius:12px;
+padding:13px;
+color:#475467;
+min-height:48px;
+margin:12px 0}
+.hint{
+font-size:13px;
+color:var(--muted);
+line-height:1.55}
+.pending{
+background:#fff8e7;
+border:1px solid #f4d58d;
+padding:14px;
+border-radius:12px;
+margin-top:12px;
+display:none}
+.examples{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:12px}
+.examples button{
+font-size:12px;
+padding:8px 10px}
+table{
+width:100%;
+border-collapse:collapse;
+font-size:14px}
+th,td{
+text-align:left;
+padding:11px 8px;
+border-bottom:1px solid var(--line)}
+th{
+color:var(--muted);
+font-size:12px}
+.status{
+font-size:12px;
+color:#067647;
+background:#ecfdf3;
+border-radius:99px;
+padding:6px 9px}
+footer{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:24px}
+@media(max-width:700px){
+.grid{
+grid-template-columns:1fr}
+.wrap{
+margin:14px auto}
+.voicebox{
+padding:15px}
+.metric strong{
+font-size:24px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">🗣️ DukaanMitra</div>
+<div class="tag">Your shop. Your voice. Your smart mitra.</div>
+</header>
+<main class="wrap">
+ <div class="top">
+<div>
+<div style="font-size:22px;font-weight:800">Shop dashboard</div>
+<div class="hint">A simple voice-first ledger prototype for local retailers.</div>
+</div>
+<span class="pill">DEMO MODE · Data stays in this browser</span>
+</div>
+ <section class="grid">
+  <div class="card metric">
+<small>Today's sales</small>
+<strong id="sales">₹0</strong>
+</div>
+  <div class="card metric">
+<small>Outstanding udhaar</small>
+<strong id="dues">₹0</strong>
+</div>
+  <div class="card metric">
+<small>Transactions today</small>
+<strong id="count">0</strong>
+</div>
+ </section>
+ <section class="voicebox">
+  <div class="row" style="justify-content:space-between">
+<h2>Talk to DukaanMitra</h2>
+<span class="status" id="voiceStatus">Ready</span>
+</div>
+  <div class="row">
+   <label class="hint" for="lang">Voice language</label>
+   <select id="lang">
+<option value="en-IN">English (India)</option>
+<option value="hi-IN">Hindi</option>
+<option value="kn-IN">Kannada</option>
+</select>
+   <button class="primary" id="mic">🎙️ Start speaking</button>
+  </div>
+  <div id="transcript">Your recognized speech or typed command will appear here.</div>
+  <div class="row">
+<input id="command" placeholder='Try: "Add 500 udhaar for Ramesh"'>
+<button class="secondary" id="send">Send command</button>
+</div>
+  <div class="pending" id="pending">
+<div style="font-weight:800;margin-bottom:8px">Please confirm this transaction</div>
+<div id="pendingText">
+</div>
+<div class="row" style="margin-top:12px">
+<button class="primary" id="confirm">Confirm and save</button>
+<button class="plain" id="cancel">Cancel</button>
+</div>
+</div>
+  <div class="examples">
+   <button class="plain" data-cmd="Add 500 udhaar for Ramesh">Add ₹500 udhaar</button>
+   <button class="plain" data-cmd="Ramesh paid 200">Record payment</button>
+   <button class="plain" data-cmd="How much does Ramesh owe">Check balance</button>
+   <button class="plain" data-cmd="Add sale 350">Record sale</button>
+   <button class="plain" data-cmd="Show today's sales">Daily summary</button>
+  </div>
+  <p class="hint">Prototype note: Speech recognition depends on browser/device support and internet availability. If voice input is unavailable, type the same command. Always review the amount before confirming.</p>
+ </section>
+ <section class="card" style="margin-top:16px">
+  <div class="row" style="justify-content:space-between">
+<h2>Customer balances</h2>
+<button class="plain" id="reset">Reset demo data</button>
+</div>
+  <div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>Customer</th>
+<th>Outstanding balance</th>
+</tr>
+</thead>
+<tbody id="customers">
+<tr>
+<td colspan="2" class="hint">No customer records yet.</td>
+</tr>
+</tbody>
+</table>
+</div>
+ </section>
+ <section class="card" style="margin-top:16px">
+  <h2>Recent transactions</h2>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Details</th>
+<th>Type</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody id="transactions">
+<tr>
+<td colspan="4" class="hint">No transactions yet.</td>
+</tr>
+</tbody>
+</table>
+</div>
+ </section>
+</main>
+<footer>DukaanMitra prototype · Demonstration only · Not connected to real accounts or payments</footer>
+<script src="app.js" defer>
+</script>
+</body>
+</html>

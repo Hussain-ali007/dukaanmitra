@@ -1,0 +1,24 @@
+DUKAANMITRA — 2 TO 3 MINUTE DEMO SCRIPT
+
+0:00–0:20 — Introduce
+“Small shopkeepers often manage customer credit and sales in notebooks. DukaanMitra lets them record and check shop transactions by speaking.”
+
+0:20–0:45 — Add credit
+Select English (India). Click Start speaking and say: “Add 500 udhaar for Ramesh.”
+Show the recognized command and pending confirmation. Click Confirm and save.
+
+0:45–1:10 — Check balance
+Type or say: “How much does Ramesh owe?”
+Show the spoken answer and customer balance.
+
+1:10–1:35 — Record payment
+Say/type: “Ramesh paid 200.” Confirm the transaction. Show the updated outstanding balance.
+
+1:35–1:55 — Sales summary
+Say/type: “Add sale 350.” Confirm. Then say/type: “Show today’s sales.”
+Show the dashboard metrics and transaction history.
+
+1:55–2:20 — Explain trust and limitations
+“DukaanMitra repeats transaction details and asks for confirmation before saving. This prototype stores demo data in the browser and uses browser speech support. The next step is testing with shopkeepers and improving regional-language understanding.”
+
+Do not claim production readiness, real payment integration, or guaranteed speech accuracy.
